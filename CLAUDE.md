@@ -145,9 +145,8 @@ field. The ornament is his data.
 
 ## Motion
 
-- **Lenis** drives scrolling (`src/components/smooth-scroll.tsx`). It animates the real scroll
-  position, so IntersectionObserver and sticky still work. It also owns same-page anchor jumps,
-  which is why `scroll-behavior: smooth` is deliberately absent from `globals.css`.
+- Scrolling and same-page anchors use native browser behavior. The Lenis component
+  (`src/components/smooth-scroll.tsx`) is still in the repo but is not mounted.
 - Remaining motion: rAF count-up on the figures, language bar sibling hover, calendar tooltip,
   nav underline wipe, link and button hovers.
 

@@ -2,7 +2,6 @@ import "./globals.css";
 import Footer from "@/components/footer";
 import { Toaster } from 'sonner'
 import Providers from "./providers";
-import SmoothScroll from "@/components/smooth-scroll";
 import { getSession } from "@/lib/auth";
 import { Metadata, Viewport } from "next";
 import { ThemeProvider } from "next-themes";
@@ -102,7 +101,6 @@ export default async function RootLayout({
         />
         <Providers session={session}>
           <ThemeProvider attribute="data-theme">
-            <SmoothScroll />
             {/* Sonner ships rounded corners, a drop shadow and its own green and
                 red. None of that exists anywhere else here, so the defaults are
                 turned off and the toast is built from the same panel surface as

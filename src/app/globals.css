@@ -18,8 +18,6 @@
     overflow-x: clip;
   }
 
-  /* Lenis owns scrolling; scroll-behavior: smooth fights it. */
-
   /* the rail jumps to section ids; keep the heading off the very top edge */
   section[id] {
     scroll-margin-top: 2.5rem;
