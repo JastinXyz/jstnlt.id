@@ -1,5 +1,6 @@
 import { getServerSession } from "next-auth";
 import { authConfig } from "@/lib/auth";
+import { guestbookEnabled } from "@/lib/guestbook-enabled";
 import { NextResponse } from "next/server";
 import db from "@/lib/db";
 import { make } from "simple-body-validator";
@@ -11,6 +12,8 @@ const limiter = ratelimit({
 });
 
 export async function GET() {
+    if (!guestbookEnabled) return new Response(null, { status: 404 });
+
     let client = await db;
     let conn = client.db();
 
@@ -21,6 +24,8 @@ export async function GET() {
 }
 
 export async function POST(req: Request) {
+    if (!guestbookEnabled) return new Response(null, { status: 404 });
+
     const session = await getServerSession(authConfig);
     if(!session) return NextResponse.json({ errors: { message: ["Unauthorized."] } }, { status: 401 });
 
