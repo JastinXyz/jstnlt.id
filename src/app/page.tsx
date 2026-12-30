@@ -6,7 +6,7 @@ import eventCodeColab from "@/assets/home/event-code-colab.webp";
 import eventHimtec from "@/assets/home/event-himtec.webp";
 import eventLks from "@/assets/home/event-lks.webp";
 import hero from "@/assets/home/hero.webp";
-import { ExpressLogo, FastifyLogo, McpLogo, NestLogo } from "@/components/tool-logos";
+import { DrizzleLogo, ExpressLogo, FastifyLogo, McpLogo, NestLogo } from "@/components/tool-logos";
 import { getContributions, getRepos } from "@/lib/github";
 import {
     type Icon,
@@ -242,6 +242,7 @@ const tools: { group: string; items: [Icon | typeof NestLogo, string, string][] 
             [IconBrandMongodb, "MongoDB", "#2f8a45"],
             [IconStack2, "Redis", "#c6302b"],
             [IconMessages, "RabbitMQ", "#d9560b"],
+            [DrizzleLogo, "Drizzle", "#5d7f00"],
         ],
     },
     {
