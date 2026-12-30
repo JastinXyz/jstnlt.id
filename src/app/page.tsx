@@ -6,10 +6,15 @@ import eventCodeColab from "@/assets/home/event-code-colab.webp";
 import eventHimtec from "@/assets/home/event-himtec.webp";
 import eventLks from "@/assets/home/event-lks.webp";
 import hero from "@/assets/home/hero.webp";
+import { ExpressLogo, FastifyLogo, NestLogo } from "@/components/tool-logos";
 import { getContributions, getRepos } from "@/lib/github";
 import {
+    type Icon,
+    IconAccessPoint,
     IconArrowUpRight,
+    IconAward,
     IconBrandAws,
+    IconBrandDiscord,
     IconBrandDocker,
     IconBrandGithub,
     IconBrandGolang,
@@ -17,32 +22,32 @@ import {
     IconBrandJavascript,
     IconBrandLaravel,
     IconBrandLinkedin,
+    IconBrandLivewire,
     IconBrandMongodb,
     IconBrandMysql,
     IconBrandNextjs,
     IconBrandNodejs,
     IconBrandPhp,
     IconBrandReact,
+    IconBrandReactNative,
     IconBrandTailwind,
     IconBrandTypescript,
-    IconBrandDiscord,
     IconBrandWhatsapp,
     IconBucket,
-    IconLayout,
-    IconAward,
     IconBulb,
     IconDatabase,
     IconDeviceMobile,
     IconFileCv,
     IconGitMerge,
+    IconLayout,
     IconMail,
     IconMailbox,
+    IconMasksTheater,
     IconMessages,
     IconPlayerPause,
     IconPlayerPlay,
     IconStack2,
     IconSteeringWheel,
-    type Icon,
 } from "@tabler/icons-react";
 import type { Viewport } from "next";
 import Image, { type StaticImageData } from "next/image";
@@ -194,7 +199,7 @@ const awards: {
 ];
 
 /* Each logo in its own brand colour, darkened where the original is too pale for paper. */
-const tools: { group: string; items: [Icon, string, string][] }[] = [
+const tools: { group: string; items: [Icon | typeof NestLogo, string, string][] }[] = [
     {
         group: "Languages",
         items: [
@@ -208,16 +213,22 @@ const tools: { group: string; items: [Icon, string, string][] }[] = [
         group: "Backend",
         items: [
             [IconBrandLaravel, "Laravel", "#e0301e"],
+            [IconAccessPoint, "Echo", "#00808f"],
             [IconBrandNodejs, "Node.js", "#3c873a"],
+            [NestLogo, "NestJS", "#e0234e"],
+            [ExpressLogo, "Express", "#26282c"],
+            [FastifyLogo, "Fastify", "#26282c"],
         ],
     },
     {
         group: "Frontend",
         items: [
             [IconBrandReact, "React", "#0b84a5"],
+            [IconBrandReactNative, "React Native", "#0b84a5"],
             [IconBrandNextjs, "Next.js", "#26282c"],
             [IconBrandTailwind, "Tailwind CSS", "#0c8aa8"],
             [IconBrandInertia, "Inertia.js", "#7a45d6"],
+            [IconBrandLivewire, "Livewire", "#d6407f"],
         ],
     },
     {
@@ -237,6 +248,7 @@ const tools: { group: string; items: [Icon, string, string][] }[] = [
             [IconSteeringWheel, "Kubernetes", "#326ce5"],
             [IconBrandAws, "AWS", "#b86a00"],
             [IconGitMerge, "CI/CD", "#26282c"],
+            [IconMasksTheater, "Playwright", "#2b8a3e"],
         ],
     },
 ];
