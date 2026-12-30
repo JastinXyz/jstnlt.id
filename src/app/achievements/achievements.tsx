@@ -1,3 +1,4 @@
+import Footer from "@/components/footer";
 import Navbar from "@/components/navbar";
 import PageHead from "@/components/page-head";
 import RankBadge from "@/components/rank-badge";
@@ -53,6 +54,7 @@ export default function Achievements() {
                     ))}
                 </ol>
             </main>
+            <Footer />
         </>
     );
 }

@@ -12,8 +12,6 @@ type page = 'home' | 'achievements' | 'projects' | 'guestbook';
 
 const allLinks: { href: string; label: string; page: page }[] = [
     { href: '/', label: 'Home', page: 'home' },
-    { href: '/projects', label: 'Open source', page: 'projects' },
-    { href: '/achievements', label: 'Awards', page: 'achievements' },
     { href: '/guestbook', label: 'Guestbook', page: 'guestbook' },
 ];
 const links = allLinks.filter((link) => guestbookEnabled || link.page !== 'guestbook');

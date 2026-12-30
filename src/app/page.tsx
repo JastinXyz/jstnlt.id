@@ -1,531 +1,371 @@
-import Character from "@/components/character";
-import ContactForm from "@/components/contact-form";
-import CommitField from "@/components/commit-field";
 import ContributionGraph from "@/components/contribution-graph";
-import Counter from "@/components/counter";
-import SectionEyebrow from "@/components/section-eyebrow";
-import Navbar from "@/components/navbar";
-import Reveal from "@/components/reveal";
-import RevealLines from "@/components/reveal-lines";
-import Stagger from "@/components/stagger";
-import achievements, { LKS_NOTE } from "@/data/achievements";
-import highlights from "@/data/highlights";
-import { about, affandra, experience, positioning, productionWork, stack } from "@/data/profile";
-import socials from "@/data/socials";
-import { getAllRepos, getContributions, getOrgLanguages, getRepos, ogCard, totalsFrom } from "@/lib/github";
-import { languageColor } from "@/data/language-colors";
-import Link from "next/link";
-import Marked from "@/components/marked";
-import RankBadge from "@/components/rank-badge";
+import fana from "@/assets/home/fana.webp";
+import fields from "@/assets/home/fields.webp";
+import hematrumah from "@/assets/home/hematrumah.webp";
+import hero from "@/assets/home/hero.webp";
+import moreplay from "@/assets/home/moreplay.webp";
+import { getContributions, getRepos } from "@/lib/github";
+import {
+    IconArrowUpRight,
+    IconBrandAws,
+    IconBrandDiscord,
+    IconBrandDocker,
+    IconBrandGithub,
+    IconBrandGolang,
+    IconBrandInertia,
+    IconBrandJavascript,
+    IconBrandLaravel,
+    IconBrandLinkedin,
+    IconBrandMongodb,
+    IconBrandMysql,
+    IconBrandNextjs,
+    IconBrandNodejs,
+    IconBrandPhp,
+    IconBrandReact,
+    IconBrandTailwind,
+    IconBrandTypescript,
+    IconBrandWhatsapp,
+    IconBriefcase,
+    IconBucket,
+    IconBulb,
+    IconCode,
+    IconDatabase,
+    IconDeviceMobile,
+    IconFileCv,
+    IconGitMerge,
+    IconLayout,
+    IconMail,
+    IconMailbox,
+    IconMedal,
+    IconMessages,
+    IconStack2,
+    IconSteeringWheel,
+    IconTrophy,
+    type Icon,
+} from "@tabler/icons-react";
+import Image, { type StaticImageData } from "next/image";
+import type { ReactNode } from "react";
+import s from "./home.module.css";
 
 export const revalidate = 3600;
 
+const EMAIL = "me@jstnlt.id";
+
+const links = [
+    { icon: IconFileCv, label: "CV", href: "/jastin-linggar-tama-cv.pdf" },
+    { icon: IconBrandGithub, label: "GitHub", href: "https://github.com/JastinXyz" },
+    { icon: IconBrandLinkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/jastinlinggartama" },
+    { icon: IconMail, label: "Email", href: `mailto:${EMAIL}` },
+];
+
+type Work = { icon: Icon; name: string; year: string; text: string; tools: string; image: StaticImageData; alt: string; mat: string; href?: string };
+
+/* `mat` is the colour under the screenshot, taken from the hero painting. */
+const work: Work[] = [
+    {
+        icon: IconDeviceMobile,
+        name: "moreplay",
+        year: "2026",
+        text: "Lets an AI assistant use your Android phone. Once it has done a task, you can replay the steps without it.",
+        tools: "TypeScript, MCP, adb",
+        image: moreplay,
+        alt: "moreplay working out 7 times 6 on a phone",
+        mat: s.sky,
+        href: "https://github.com/JastinXyz/moreplay",
+    },
+    {
+        icon: IconMailbox,
+        name: "fana",
+        year: "2026",
+        text: "Throwaway email for test suites. Your test waits until the mail lands, then reads the login code from the API.",
+        tools: "Hono, Next.js, Postgres",
+        image: fana,
+        alt: "The fana inbox with a verification code",
+        mat: s.field,
+        href: "https://github.com/JastinXyz/fana",
+    },
+    {
+        icon: IconBulb,
+        name: "HematRumah",
+        year: "2026",
+        text: "Tells you when your home suddenly uses more water or power. My team built it in 13 hours and won HIMTEC 2026. I did the API and the AI features.",
+        tools: "Express, MySQL",
+        image: hematrumah,
+        alt: "HematRumah showing a jump in water use",
+        mat: s.hill,
+    },
+];
+
+/* `repo` swaps the written star count for the live one when GitHub answers. */
+const otherProjects = [
+    {
+        icon: IconBrandDiscord,
+        name: "Katla",
+        text: "A word game bot for Discord, in Indonesian",
+        metric: "1,000+ servers",
+        href: "https://top.gg/bot/1089062830243856425",
+    },
+    {
+        icon: IconLayout,
+        name: "discord-bot-landing-page-web",
+        text: "Free landing page template for Discord bots",
+        metric: "120 stars",
+        repo: "JastinXyz/discord-bot-landing-page-web",
+        href: "https://github.com/JastinXyz/discord-bot-landing-page-web",
+    },
+    {
+        icon: IconBrandWhatsapp,
+        name: "ckptw",
+        text: "A framework for WhatsApp bots that I maintained from 2022 to 2025",
+        metric: "86 stars",
+        repo: "Mengkodingan/ckptw",
+        href: "https://github.com/Mengkodingan/ckptw",
+    },
+    {
+        icon: IconBucket,
+        name: "s3-explorer",
+        text: "Manage your S3 files in the browser. The server never stores your keys.",
+        metric: "2026",
+        href: "https://github.com/JastinXyz/s3-explorer",
+    },
+];
+
+const experience = [
+    {
+        icon: IconBriefcase,
+        name: "Cazh",
+        period: "2025 to now",
+        text: "Fullstack developer. I started here as an intern in 2024. More than 700 schools use the product.",
+        points: [
+            "Run the Go service behind the academic system: admissions, attendance, class schedules and quizzes",
+            "Worked on the exam side of our AI quiz, including how it detects cheating",
+            "Built the system our staff use to move schools off the old platform",
+            "Built the backend for transaction rewards and the referral program",
+            "Reworked how our push, email and WhatsApp messages go out",
+        ],
+    },
+    {
+        icon: IconCode,
+        name: "Affandra Solusi Teknologi",
+        period: "2022 to now",
+        text: "Freelance work with a small team",
+        points: [
+            "Websites for schools, a clinic and a foundation",
+            "An internship tracker where students report every day through a WhatsApp bot",
+            "A wedding invitation app, with a backend we later rewrote in Go",
+        ],
+    },
+];
+
+const awards = [
+    { icon: IconTrophy, name: "HIMTEC Hackathon", year: "2026", text: "First place" },
+    { icon: IconTrophy, name: "LKS SMK Banyumas, IT Software Solution for Business", year: "2025", text: "First place" },
+    { icon: IconMedal, name: "LKS SMK National, Web Technologies", year: "2024", text: "Fourth in Indonesia, with a Medallion of Excellence" },
+    { icon: IconTrophy, name: "LKS SMK Central Java, Web Technologies", year: "2024", text: "First place, so I went on to the national final" },
+    { icon: IconMedal, name: "Code Colab Hackathon", year: "2024", text: "Third place, Telkom University Purwokerto" },
+];
+
+/* Each logo in its own brand colour, darkened where the original is too pale for paper. */
+const tools: { group: string; items: [Icon, string, string][] }[] = [
+    {
+        group: "Languages",
+        items: [
+            [IconBrandGolang, "Go", "#007d9c"],
+            [IconBrandTypescript, "TypeScript", "#3178c6"],
+            [IconBrandPhp, "PHP", "#6a6ea8"],
+            [IconBrandJavascript, "JavaScript", "#a07d00"],
+        ],
+    },
+    {
+        group: "Backend",
+        items: [
+            [IconBrandLaravel, "Laravel", "#e0301e"],
+            [IconBrandNodejs, "Node.js", "#3c873a"],
+        ],
+    },
+    {
+        group: "Frontend",
+        items: [
+            [IconBrandReact, "React", "#0b84a5"],
+            [IconBrandNextjs, "Next.js", "#26282c"],
+            [IconBrandTailwind, "Tailwind CSS", "#0c8aa8"],
+            [IconBrandInertia, "Inertia.js", "#7a45d6"],
+        ],
+    },
+    {
+        group: "Data",
+        items: [
+            [IconDatabase, "PostgreSQL", "#336791"],
+            [IconBrandMysql, "MySQL", "#00618a"],
+            [IconBrandMongodb, "MongoDB", "#2f8a45"],
+            [IconStack2, "Redis", "#c6302b"],
+            [IconMessages, "RabbitMQ", "#d9560b"],
+        ],
+    },
+    {
+        group: "Infra",
+        items: [
+            [IconBrandDocker, "Docker", "#1a7fc4"],
+            [IconSteeringWheel, "Kubernetes", "#326ce5"],
+            [IconBrandAws, "AWS", "#b86a00"],
+            [IconGitMerge, "CI/CD", "#26282c"],
+        ],
+    },
+];
+
+const Glyph = ({ icon: I }: { icon: Icon }) => <I size={20} stroke={1.5} aria-hidden="true" />;
+
+function Row({ icon, name, meta, text, children }: { icon: Icon; name: ReactNode; meta: string; text: string; children?: ReactNode }) {
+    return (
+        <li className={s.row}>
+            <Glyph icon={icon} />
+            <div>
+                <h3>{name}</h3>
+                <p>{text}</p>
+                {children}
+            </div>
+            <span className={s.meta}>{meta}</span>
+        </li>
+    );
+}
+
 export default async function Home() {
-    const [repos, allRepos, contributions, orgLanguages] = await Promise.all([
-        getRepos(),
-        getAllRepos(),
-        getContributions(),
-        getOrgLanguages(),
-    ]);
-    /* the hero counts every public repo, hidden ones included: the star count is
-       a fact about his GitHub, not about what this site chooses to show */
-    const totals = totalsFrom(allRepos);
-    const byFullName = new Map(repos.map((r) => [r.fullName, r]));
-    const firstPlaces = achievements.filter((a) => a.rank === "1st").length;
-    /* two featured, not one: stars and servers do not explain each other */
-    const [a, b, ...rest] = highlights;
-    const featured = [a, b].filter(Boolean);
-    const lks = achievements.filter((a) => a.event.includes("LKS"));
-    /* The strongest thing in this list is not the count, it is that one year ran the
-     * whole ladder: regency, province, then the national final. */
-    const national = achievements.find((a) => a.event.includes("National"));
-    const ladder = national
-        ? achievements.filter((a) => a.rank === "1st" && a.year === national.year).length
-        : 0;
-    const otherComps = achievements.filter((a) => !a.event.includes("LKS"));
+    const [repos, contributions] = await Promise.all([getRepos(), getContributions()]);
+    const stars = new Map(repos.map((r) => [r.fullName, r.stars]));
 
     return (
-        <>
-            <Navbar page="home" />
+        <div className={s.page}>
+            <header className={s.hero}>
+                <div>
+                    <h1>Jastin Linggar Tama</h1>
+                    <p className={s.intro}>
+                        I&rsquo;m a fullstack developer in Purwokerto, Indonesia. At work I build school and payment
+                        software in Go, TypeScript and PHP. After hours I make my own tools.
+                    </p>
+                    <nav className={s.links} aria-label="Profile links">
+                        {links.map((l) => (
+                            <a key={l.label} href={l.href}>
+                                <Glyph icon={l.icon} />
+                                {l.label}
+                            </a>
+                        ))}
+                    </nav>
+                </div>
+                <Image
+                    className={s.scene}
+                    src={hero}
+                    priority
+                    sizes="(max-width: 960px) 640px, 608px"
+                    alt="Painting of Jastin from behind on a stone wall, looking at rice fields and a volcano"
+                />
+            </header>
 
-            <main>
-                {/* ── 1 · hero, his own strongest line, not a job title ──*/}
-                <section className="shell pt-10 pb-8 md:pt-16 md:pb-12">
-                    {/* Everything written sits in seven columns, figures included, so the
-                        drawing gets the other five for its whole height. He stretches to
-                        the row rather than carrying a fixed height: neither side can then
-                        leave a gap above the other. */}
-                    <div className="grid items-end gap-x-10 md:grid-cols-12">
-                        <div className="md:col-span-7">
-                            <RevealLines
-                                as="h1"
-                                text={positioning.headline}
-                                className="display block text-[clamp(2rem,4.6vw,3.25rem)] uppercase leading-[0.92]"
-                            />
-                            <p className="display-sm mt-6 text-lg text-accent-text md:text-xl">
-                                {positioning.subject}
-                            </p>
-                            <p className="prose mt-6">{positioning.role}</p>
-
-                            <div className="mt-12 grid grid-cols-2 gap-x-6 gap-y-6 md:mt-14 md:grid-cols-4">
-                                <div>
-                                    <p className="display tnum text-2xl leading-none md:text-3xl">2020</p>
-                                    <p className="label mt-2">Coding since</p>
-                                </div>
-                                <div>
-                                    <p className="display tnum text-2xl leading-none md:text-3xl">{firstPlaces}</p>
-                                    <p className="label mt-2">First place</p>
-                                </div>
-                                <div>
-                                    <p className="display tnum text-2xl leading-none md:text-3xl">
-                                        <Counter value={totals.stars} />
-                                    </p>
-                                    <p className="label mt-2">GitHub stars</p>
-                                </div>
-                                <div>
-                                    <p className="display tnum text-2xl leading-none md:text-3xl">
-                                        <Counter value={contributions?.total ?? 0} />
-                                    </p>
-                                    <p className="label mt-2">Commits, 12 mo</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <Character
-                            variant="hero"
-                            className="char mt-10 h-[260px] justify-self-center md:col-span-5 md:mt-0 md:h-full md:self-stretch"
-                        />
-                    </div>
-                </section>
-
-                {contributions && (
-                    <div className="shell pb-14 md:pb-20">
-                        <CommitField data={contributions} />
-                    </div>
-                )}
-
-                {/* ── 2 · what I actually do ─────────────────────────────*/}
-                <section id="what-i-do" className="shell py-16 md:py-24">
-                    <SectionEyebrow index={1} label="What I do" />
-                    <div className="grid gap-y-10 md:grid-cols-12 md:gap-x-10">
-                        <div className="prose flex flex-col gap-5 md:col-span-7">
-                            {about.map((p, i) => (
-                                <p key={i} className={i === 0 ? "text-md text-ink md:text-lg" : undefined}>
-                                    {p}
+            <main className={s.main}>
+                <section>
+                    <h2>Selected work</h2>
+                    {work.map((w) => (
+                        <article key={w.name} className={s.work}>
+                            <div className={s.about}>
+                                <Glyph icon={w.icon} />
+                                <h3>
+                                    {w.href ? <a href={w.href}>{w.name}</a> : w.name}
+                                    <span className={s.meta}>{w.year}</span>
+                                </h3>
+                                <p>{w.text}</p>
+                                <p className={s.foot}>
+                                    {w.tools}
+                                    {w.href && <IconArrowUpRight size={20} stroke={1.5} aria-hidden="true" />}
                                 </p>
-                            ))}
-                        </div>
-
-                        <dl className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:col-span-4 md:col-start-9">
-                            {stack.map((g) => (
-                                <div key={g.group}>
-                                    <dt className="label">{g.group}</dt>
-                                    {/* chips, not a joined string: wrapping a "·" list breaks
-                                        mid-word and leaves separators hanging at line ends */}
-                                    <dd className="mt-2 flex flex-wrap gap-x-2 gap-y-1.5">
-                                        {g.items.map((it) => (
-                                            <span
-                                                key={it}
-                                                className="display-sm whitespace-nowrap rounded-xs bg-paper-3 px-2 py-0.5 text-sm"
-                                            >
-                                                {it}
-                                            </span>
-                                        ))}
-                                    </dd>
-                                </div>
-                            ))}
-                        </dl>
-                    </div>
+                            </div>
+                            <div className={`${s.mat} ${w.mat}`}>
+                                <Image src={w.image} alt={w.alt} sizes="(max-width: 960px) 100vw, 656px" />
+                            </div>
+                        </article>
+                    ))}
                 </section>
 
-                {/* ── 3 · open source. Two are featured, not one: ckptw is
-                       measured in stars, Katla in servers, and neither number
-                       explains the other. The rest stay an index. ─────────*/}
-                <section id="open-source" className="bg-paper-2 py-16 md:py-24">
-                    <div className="shell">
-                        <SectionEyebrow index={2} label="Open source" />
-                        <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3">
-                            <RevealLines
-                                as="h2"
-                                trigger="scroll"
-                                text="Things other people run"
-                                className="display block text-[clamp(1.75rem,4.5vw,3rem)] uppercase leading-none"
-                            />
-                            <Link href="/projects" className="label whitespace-nowrap transition-colors duration-150 hover:text-accent-text">
-                                All the work <span aria-hidden="true">→</span>
-                            </Link>
-                        </div>
-
-                        <Stagger className="mt-10 grid gap-3 md:grid-cols-2">
-                            {featured.map((h) => {
-                                const live = h.repo ? byFullName.get(h.repo) : undefined;
-                                const shot = h.image ?? (h.repo ? ogCard(h.repo) : null);
-                                return (
-                                    <article key={h.name} className="flex flex-col bg-paper">
-                                        <Link href={h.href} target="_blank" rel="noopener noreferrer" className="group block">
-                                            {shot && (
-                                                <img
-                                                    src={shot}
-                                                    alt=""
-                                                    loading="lazy"
-                                                    className="aspect-[2/1] w-full object-cover"
-                                                />
-                                            )}
-                                        </Link>
-                                        <div className="flex flex-1 flex-col p-6 md:p-8">
-                                            <p className="display tnum text-3xl leading-none md:text-5xl">
-                                                {live ? live.stars : h.metric}
-                                                {live && (
-                                                    <span className="ml-3 align-middle text-base text-accent-text md:text-xl">★</span>
-                                                )}
-                                            </p>
-                                            <p className="label mt-2">{h.metricLabel}</p>
-
-                                            <h3 className="display-sm mt-6 text-xl md:text-2xl">
-                                                <Link
-                                                    href={h.href}
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                    className="transition-colors duration-150 hover:text-accent-text"
-                                                >
-                                                    {h.name}
-                                                </Link>
-                                            </h3>
-                                            <p className="mt-2 text-sm leading-relaxed">{h.what}</p>
-                                            <p className="mt-4 border-l-2 border-accent pl-4 text-sm leading-relaxed text-muted">
-                                                {h.decision}
-                                            </p>
-
-                                            <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 pt-6">
-                                                {h.repo && (
-                                                    <Link href={h.href} target="_blank" rel="noopener noreferrer"
-                                                        className="label whitespace-nowrap transition-colors duration-150 hover:text-accent-text">
-                                                        Source <span aria-hidden="true">↗</span>
-                                                    </Link>
-                                                )}
-                                                {h.live && (
-                                                    <Link href={h.live} target="_blank" rel="noopener noreferrer"
-                                                        className="label whitespace-nowrap transition-colors duration-150 hover:text-accent-text">
-                                                        Live <span aria-hidden="true">↗</span>
-                                                    </Link>
-                                                )}
-                                                {!h.repo && !h.live && (
-                                                    <Link href={h.href} target="_blank" rel="noopener noreferrer"
-                                                        className="label whitespace-nowrap transition-colors duration-150 hover:text-accent-text">
-                                                        Live <span aria-hidden="true">↗</span>
-                                                    </Link>
-                                                )}
-                                            </div>
-                                        </div>
-                                    </article>
-                                );
-                            })}
-                        </Stagger>
-
-                        <Stagger className="mt-3 flex flex-col">
-                            {rest.map((h) => {
-                                const shot = h.image ?? (h.repo ? ogCard(h.repo) : null);
-                                return (
-                                    <Link
-                                        key={h.name}
-                                        href={h.href}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="group grid grid-cols-[88px_1fr] items-center gap-x-6 gap-y-2 border-t border-rule py-5 md:grid-cols-[88px_4fr_5fr_3fr_1fr]"
-                                    >
-                                        {shot ? (
-                                            <img src={shot} alt="" loading="lazy" className="aspect-[16/10] w-[88px] object-cover" />
-                                        ) : (
-                                            <span className="label grid aspect-[16/10] w-[88px] place-items-center bg-paper-3">bot</span>
-                                        )}
-                                        <span className="display-sm min-w-0 text-lg break-words transition-colors duration-150 group-hover:text-accent-text">
-                                            {h.name}
-                                        </span>
-                                        <span className="col-start-2 text-sm text-muted md:col-start-auto">
-                                            {h.what.split(".")[0]}.
-                                        </span>
-                                        {/* the authored line, not the star count: "8 stars"
-                                            says less about s3-explorer than "0 credentials stored" */}
-                                        <span className="label col-start-2 md:col-start-auto">{h.short}</span>
-                                        <span aria-hidden="true" className="label hidden text-right transition-colors duration-150 group-hover:text-accent-text md:block">
-                                            ↗
-                                        </span>
-                                    </Link>
-                                );
-                            })}
-                        </Stagger>
-                    </div>
-                </section>
-
-                {/* ── 4 · his own practice, longer than the day job and
-                       entirely his, so it goes first. ────────────────────*/}
-                <section id="on-my-own" className="shell py-16 md:py-24">
-                    <SectionEyebrow index={3} label="On my own" />
-                    <div className="grid gap-y-6 md:grid-cols-12 md:gap-x-10">
-                        <RevealLines
-                            as="h2"
-                            trigger="scroll"
-                            text={affandra.name}
-                            /* The name is short enough to sit on one line, which left this
-                               heading a third the height of every other one. Capped from md
-                               up so it breaks after "Solusi", the way the other headings
-                               run; on a phone the cap is off and it stays one line, because
-                               two lines of it there is most of the screen. */
-                            className="display block text-[clamp(1.75rem,4.5vw,3rem)] uppercase leading-[0.95] md:col-span-7 md:max-w-[13ch]"
-                        />
-                        <div className="self-start md:col-span-4 md:col-start-9">
-                            <p className="label">{affandra.period}</p>
-                            <p className="prose mt-2 text-sm">{affandra.kind}</p>
-                        </div>
-                    </div>
-
-                    <p className="prose mt-8 text-md text-ink md:text-lg">{affandra.lead}</p>
-                    <p className="prose mt-4 text-md">{affandra.team}</p>
-
-                    {/* counted up rather than moved: these are numbers, and a number
-                        that climbs to its value is the only motion that says anything
-                        about it. The suffix is split off so "4 yrs" still counts. */}
-                    <div className="mt-10 grid grid-cols-3 gap-x-6">
-                        {affandra.figures.map((f) => {
-                            const n = parseInt(f.value, 10);
-                            const suffix = f.value.replace(/^[\d,.]+/, "");
+                <section className={s.split}>
+                    <h2>Other projects</h2>
+                    <ul>
+                        {otherProjects.map((o) => {
+                            const live = o.repo && stars.get(o.repo);
                             return (
-                                <div key={f.label}>
-                                    <p className="display tnum text-xl leading-none md:text-4xl">
-                                        {Number.isNaN(n) ? f.value : <><Counter value={n} />{suffix}</>}
-                                    </p>
-                                    <p className="label mt-2">{f.label}</p>
-                                </div>
+                                <Row
+                                    key={o.name}
+                                    icon={o.icon}
+                                    name={
+                                        <a href={o.href}>
+                                            {o.name}
+                                            <IconArrowUpRight size={16} stroke={1.5} aria-hidden="true" />
+                                        </a>
+                                    }
+                                    meta={live ? `${live} stars` : o.metric}
+                                    text={o.text}
+                                />
                             );
                         })}
-                    </div>
-
-                    {/* What the org is written in, counted live across all of it. This is
-                        the one place the site carries hues outside its accent: here the
-                        colour is the label, so it is GitHub's own. Every swatch takes a
-                        hairline ring because JavaScript yellow on paper is about 1.4:1 and
-                        would otherwise read as a gap. */}
-                    {orgLanguages.length > 0 && (
-                        <Reveal className="mt-10" always>
-                            <div data-bar className="flex h-11 w-full overflow-hidden rounded-xs">
-                                {orgLanguages.map((l) => (
-                                    <span
-                                        key={l.name}
-                                        title={`${l.name}, ${l.pct}%`}
-                                        style={{ width: `${l.share * 100}%`, background: languageColor(l.name) }}
-                                    />
-                                ))}
-                            </div>
-                            <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
-                                {orgLanguages.map((l) => (
-                                    <li key={l.name} className="flex items-center gap-2 text-sm text-muted">
-                                        <span
-                                            aria-hidden="true"
-                                            className="size-2.5 shrink-0 rounded-[2px] ring-1 ring-rule-strong/40"
-                                            style={{ background: languageColor(l.name) }}
-                                        />
-                                        {l.name} <span className="tnum text-ink">{l.pct}%</span>
-                                    </li>
-                                ))}
-                            </ul>
-                        </Reveal>
-                    )}
-
-                    <div className="mt-12 grid gap-x-10 gap-y-8 md:grid-cols-2">
-                        {affandra.items.map((it) => (
-                            <div key={it.title} className="border-t border-rule pt-5">
-                                <h3 className="display-sm text-lg">{it.title}</h3>
-                                <p className="mt-2 text-sm leading-relaxed text-muted">{it.body}</p>
-                            </div>
-                        ))}
-                    </div>
+                    </ul>
                 </section>
 
-                {/* ── 5 · the team job, second thread, named once ───────*/}
-                <section id="on-a-team" className="bg-paper-2 py-16 md:py-24">
-                    <div className="shell">
-                        <SectionEyebrow index={4} label="On a team" />
-                        <div className="grid gap-y-6 md:grid-cols-12 md:gap-x-10">
-                            <RevealLines
-                                as="h2"
-                                trigger="scroll"
-                                text="Things that break someone's day when they are wrong, not a pipeline"
-                                className="display block text-[clamp(1.75rem,4.5vw,3rem)] uppercase leading-[0.95] md:col-span-7"
-                            />
-                            <p className="prose self-start text-md md:col-span-4 md:col-start-9">
-                                <Marked text={productionWork.lead} phrase={productionWork.leadMark} />
-                            </p>
-                        </div>
-
-                        <div className="mt-12 grid gap-x-10 gap-y-8 md:grid-cols-2">
-                            {productionWork.items.map((it) => (
-                                <div key={it.title} className="border-t border-rule pt-5">
-                                    <h3 className="display-sm text-lg">{it.title}</h3>
-                                    <p className="mt-2 text-sm leading-relaxed text-muted">
-                                        <Marked text={it.body} phrase={it.mark} />
-                                    </p>
-                                </div>
-                            ))}
-                        </div>
-
-                        <div className="mt-14">
-                            <p className="label">Timeline</p>
-                            <ul className="mt-4 flex flex-col">
-                                {experience.map((r) => (
-                                    <li
-                                        key={r.title + r.period}
-                                        className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-rule py-3"
-                                    >
-                                        <span className="display-sm text-md">{r.title}</span>
-                                        <span className="label whitespace-nowrap">
-                                            {r.period} <span aria-hidden="true">·</span> {r.length}
-                                        </span>
-                                    </li>
-                                ))}
-                            </ul>
-                            {/* the one place the employer is named, so it is named in
-                                full rather than as the short form only he would know */}
-                            <p className="label mt-4">
-                                All three at <span className="text-ink">PT Cazh Teknologi Inovasi</span>, Purwokerto
-                            </p>
-                        </div>
-                    </div>
-                </section>
-
-                {/* ── 6 · the calendar ───────────────────────────────────*/}
                 {contributions && (
-                    <>
-                        <section id="commits" className="shell py-16 md:py-24">
-                            <SectionEyebrow index={5} label="Every day this year" />
-                            <div>
-                                <h2 className="display text-[clamp(1.75rem,4.5vw,3rem)] uppercase leading-none">
-                                    <Counter value={contributions.total} /> commits
-                                </h2>
-                                <p className="prose mt-4 mb-10 text-md">
-                                    Twelve months, read live from GitHub. Work and open source together.
-                                </p>
-                                <Reveal always>
-                                    <ContributionGraph data={contributions} />
-                                </Reveal>
-                            </div>
-                        </section>
-                    </>
+                    <section>
+                        <h2>
+                            {contributions.total.toLocaleString("en-US")} GitHub contributions in the last year
+                        </h2>
+                        {/* both classes release the calendar's scroll reveal: it is simply there */}
+                        <div className="is-in no-rise">
+                            <ContributionGraph data={contributions} />
+                        </div>
+                    </section>
                 )}
 
-                {/* ── 7 · competitions, LKS and the hackathon are different
-                       things, so the LKS note only sits over the LKS group. */}
-                <section id="competitions" className="bg-paper-2 py-16 md:py-24">
-                    <div className="shell">
-                        <SectionEyebrow index={6} label="Competitions" />
-                        {/* Same head as the other sections: heading in seven columns,
-                            the line that qualifies it bottom-aligned in the last four. */}
-                        <div className="grid gap-y-6 md:grid-cols-12 md:gap-x-10">
-                            <RevealLines
-                                as="h2"
-                                trigger="scroll"
-                                text="Won the regency, won the province, then the national final, all in one year"
-                                className="display block text-[clamp(1.75rem,4.5vw,3rem)] uppercase leading-[0.95] md:col-span-7"
-                            />
-
-                            {national && ladder >= 2 && (
-                                <p className="prose self-start text-sm md:col-span-4 md:col-start-9">
-                                    {national.year} ran the whole ladder: first at regency level, first
-                                    in Central Java, then{" "}
-                                    <Reveal as="span" className="mark">{national.rank.toLowerCase()} in the country</Reveal> in{" "}
-                                    {national.category}, with a Medallion of Excellence for work that
-                                    cleared the standard rather than for the placing alone.
-                                </p>
-                            )}
-                        </div>
-
-                        <div className="mt-12 grid gap-y-4 md:grid-cols-12 md:gap-x-10">
-                            <p className="label md:col-span-3">LKS SMK <span className="text-accent-text">{lks.length}</span></p>
-                            <p className="prose text-sm md:col-span-8 md:col-start-5">{LKS_NOTE}</p>
-                        </div>
-
-                        <div className="mt-6 flex flex-col">
-                            {lks.map((a, i) => (
-                                <div key={i} className="grid gap-x-10 gap-y-3 border-t border-rule py-7 md:grid-cols-12">
-                                    <p className="flex flex-wrap items-center gap-3 md:col-span-3 md:flex-col md:items-start">
-                                        <span className="display tnum text-2xl leading-none md:text-4xl">{a.year}</span>
-                                        <RankBadge rank={a.rank} />
-                                    </p>
-                                    <div className="md:col-span-8 md:col-start-5">
-                                        <h3 className="display-sm text-lg">{a.event}</h3>
-                                        <p className="label mt-1">{a.category} <span aria-hidden="true">·</span> {a.issuer}</p>
-                                        {a.note && <p className="mt-3 text-sm leading-relaxed text-muted">{a.note}</p>}
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-
-                        {otherComps.length > 0 && (
-                            <>
-                                <p className="label mt-14">Outside LKS</p>
-                                <div className="mt-4 flex flex-col">
-                                    {otherComps.map((a, i) => (
-                                        <div key={i} className="grid gap-x-10 gap-y-3 border-t border-rule py-7 md:grid-cols-12">
-                                            <p className="flex flex-wrap items-center gap-3 md:col-span-3 md:flex-col md:items-start">
-                                                <span className="display tnum text-2xl leading-none md:text-4xl">{a.year}</span>
-                                                <RankBadge rank={a.rank} />
-                                            </p>
-                                            <div className="md:col-span-8 md:col-start-5">
-                                                <h3 className="display-sm text-lg">{a.event}</h3>
-                                                <p className="label mt-1">{a.category} <span aria-hidden="true">·</span> {a.issuer}</p>
-                                            </div>
-                                        </div>
-                                    ))}
-                                </div>
-                            </>
-                        )}
-
-                        <Link href="/achievements" className="label mt-10 inline-flex whitespace-nowrap transition-colors duration-150 hover:text-accent-text">
-                            What each one asked me to build <span aria-hidden="true">→</span>
-                        </Link>
-                    </div>
+                <section className={s.split}>
+                    <h2>Experience</h2>
+                    <ul>
+                        {experience.map((e) => (
+                            <Row key={e.name} icon={e.icon} name={e.name} meta={e.period} text={e.text}>
+                                <ul className={s.points}>
+                                    {e.points.map((p) => <li key={p}>{p}</li>)}
+                                </ul>
+                            </Row>
+                        ))}
+                    </ul>
                 </section>
 
-                {/* ── 8 · contact ────────────────────────────────────────*/}
-                <section id="contact" className="bg-panel py-16 text-on-panel md:py-24">
-                    <div className="shell grid gap-12 md:grid-cols-12 md:gap-x-10">
-                        <div className="md:col-span-5">
-                            <SectionEyebrow onInk index={7} label="Say hello" />
-                            <h2 className="display text-[clamp(2rem,6vw,4rem)] uppercase leading-[0.92]">
-                                {/* three deliberate lines from md up; on a phone the breaks
-                                    are off and it wraps on its own, because forced lines that
-                                    short leave a column of stubs */}
-                                Let’s build{" "}
-                                <br className="hidden md:block" />
-                                something{" "}
-                                <br className="hidden md:block" />
-                                together
-                            </h2>
-                            <p className="mt-6 max-w-[36ch] leading-relaxed text-on-panel-muted">
-                                Open to talking about backend work, system design, and anything
-                                around education or payments.
-                            </p>
-
-                            {/* the only thing that moves in the contact block: five links
-                                arriving one after another, which reads as a list being
-                                handed over rather than a panel that animates */}
-                            <Stagger className="mt-10 flex flex-col gap-3">
-                                {socials.map(({ href, label, handle, icon: Icon }) => (
-                                    <Link key={label} href={href} target="_blank" rel="me noopener noreferrer"
-                                        className="group flex items-center gap-3">
-                                        <Icon aria-hidden="true" className="h-4 w-4 shrink-0 transition-colors duration-150 group-hover:text-accent-on-panel" />
-                                        <span className="label whitespace-nowrap text-on-panel transition-colors duration-150 group-hover:text-accent-on-panel">
-                                            {label}
-                                        </span>
-                                        <span className="truncate text-xs text-on-panel-muted">{handle}</span>
-                                    </Link>
+                <section className={s.split}>
+                    <h2>Tools</h2>
+                    <dl className={s.tools}>
+                        {tools.map((g) => (
+                            <div key={g.group}>
+                                <dt>{g.group}</dt>
+                                {g.items.map(([Logo, name, color]) => (
+                                    <dd key={name}>
+                                        <Logo size={24} stroke={1.5} color={color} aria-hidden="true" />
+                                        {name}
+                                    </dd>
                                 ))}
-                            </Stagger>
-                        </div>
-
-                        <ContactForm className="md:col-span-6 md:col-start-7" />
-                    </div>
+                            </div>
+                        ))}
+                    </dl>
                 </section>
+
+                <section className={s.split}>
+                    <h2>Awards</h2>
+                    <ul>
+                        {awards.map((a) => (
+                            <Row key={a.name} icon={a.icon} name={a.name} meta={a.year} text={a.text} />
+                        ))}
+                    </ul>
+                </section>
+
+                <p className={s.end}>
+                    Want to work with me? Send an email to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
+                </p>
             </main>
-        </>
+
+            <footer>
+                <Image className={s.fields} src={fields} alt="" sizes="100vw" />
+            </footer>
+        </div>
     );
 }

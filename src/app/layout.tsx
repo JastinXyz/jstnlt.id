@@ -1,5 +1,4 @@
 import "./globals.css";
-import Footer from "@/components/footer";
 import { Toaster } from 'sonner'
 import Providers from "./providers";
 import { getSession } from "@/lib/auth";
@@ -8,7 +7,7 @@ import { ThemeProvider } from "next-themes";
 
 const SITE = "https://jstnlt.id";
 const description =
-  "Jastin Linggar Tama, fullstack developer in Purwokerto, Indonesia. Go, TypeScript and PHP across school and finance systems, plus open source other people run.";
+  "Jastin Linggar Tama, fullstack developer in Purwokerto, Indonesia. I build school and payment software in Go, TypeScript and PHP, and make my own tools after hours.";
 
 /* metadataBase is what makes every relative URL below resolve, including the
  * social card Next builds from opengraph-image.png. Without it the card is
@@ -131,7 +130,6 @@ export default async function RootLayout({
               }}
             />
             {children}
-            <Footer />
           </ThemeProvider>
         </Providers>
       </body>

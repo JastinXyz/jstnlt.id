@@ -19,12 +19,19 @@ const nextConfig: NextConfig = {
    * ranking carry over. Matched on the exact host: fana. and s3. under the old
    * domain are separate deployments and must not be caught here. */
   async redirects() {
-    return ["jstnlt.my.id", "www.jstnlt.my.id"].map((host) => ({
+    /* The home page covers both now. Temporary, so browsers do not cache it for good. */
+    const retired = ["/projects", "/achievements"].map((source) => ({
+      source,
+      destination: "/",
+      permanent: false,
+    }));
+    const oldDomain = ["jstnlt.my.id", "www.jstnlt.my.id"].map((host) => ({
       source: "/:path*",
       has: [{ type: "host" as const, value: host }],
       destination: "https://jstnlt.id/:path*",
       permanent: true,
     }));
+    return [...oldDomain, ...retired];
   },
 };
 

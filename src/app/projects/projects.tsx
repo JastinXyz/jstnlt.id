@@ -1,3 +1,4 @@
+import Footer from "@/components/footer";
 import Navbar from "@/components/navbar";
 import PageHead from "@/components/page-head";
 import SectionHead from "@/components/section-head";
@@ -170,6 +171,7 @@ export default async function Projects() {
                     </p>
                 </div>
             </main>
+            <Footer />
         </>
     );
 }

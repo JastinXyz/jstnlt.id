@@ -82,6 +82,20 @@ compute WCAG ratios; do not eyeball it. Body text 4.5:1, large text and UI bound
 
 ---
 
+## Home page (redesign 2027)
+
+The home page no longer follows the design system above; the 404 still does. `/projects` and `/achievements`
+redirect to the home page (`next.config.ts`); their code is still here but nothing reaches it.
+
+- Everything lives in `src/app/page.tsx` and `src/app/home.module.css`. The module re-points the shared
+  tokens inside `.page`, so the calendar picks up the new palette and the page stays light in both themes.
+- Painted pictures only in the hero and the footer. The rest is real screenshots, line icons and data.
+- No navbar and no contact form on it. `<Footer />` is rendered by the subpages, not by the layout.
+- `public/jastin-linggar-tama-cv.pdf` is the public CV, without a phone number. Never replace it with the full one.
+- The surface order, `CommitField` and the section list described in this file belong to the old home page.
+
+---
+
 ## Data
 
 Nothing about the work is hand-maintained any more.
@@ -271,3 +285,13 @@ before writing a prompt, and update it when a new failure shows up.
 
 `public/proposals.html` is the single scratch page where all of this was shown before it was
 built. Edit it in place, never add a second one.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

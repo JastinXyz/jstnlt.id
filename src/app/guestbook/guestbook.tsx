@@ -3,6 +3,7 @@
 import Button from "@/components/button";
 import FieldError from "@/components/field-error";
 import Input from "@/components/input";
+import Footer from "@/components/footer";
 import Navbar from "@/components/navbar";
 import { cn } from "@/lib/cn";
 import PageHead from "@/components/page-head";
@@ -229,6 +230,7 @@ export default function Guestbook() {
                     )}
                 </div>
             </main>
+            <Footer />
         </>
     );
 }

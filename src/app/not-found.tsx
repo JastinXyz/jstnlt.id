@@ -1,4 +1,5 @@
 import Character from "@/components/character";
+import Footer from "@/components/footer";
 import Navbar from "@/components/navbar";
 import Link from "next/link";
 
@@ -33,6 +34,7 @@ export default function NotFound() {
           />
         </div>
       </main>
+      <Footer />
     </>
   );
 }
