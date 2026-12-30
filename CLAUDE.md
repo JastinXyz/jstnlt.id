@@ -42,7 +42,7 @@ Everything is OKLCH. **Light mode is the default and the direction.**
 | --- | --- | --- |
 | Page | `--color-paper`, `-2`, `-3` | sections alternate paper / paper-2 |
 | Text | `--color-ink`, `--color-muted`, `--color-neutral` | |
-| Accent | `--color-accent` | vermilion, the only saturated hue |
+| Accent | `--color-accent` | blue from the hero painting, the only saturated hue; only `danger` is red |
 | | `--color-accent-text` | darker, for small text that needs 4.5:1 |
 | Panel | `--color-panel`, `-2`, `--color-on-panel*` | **dark in both themes** |
 | Chart | `--color-lang-1..7` | one hue, seven steps |
