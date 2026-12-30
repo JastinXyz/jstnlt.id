@@ -295,7 +295,7 @@ function Section({ title, aside, children }: { title: string; aside?: ReactNode;
 
 const paints = { sky: "before:bg-sky-paint", field: "before:bg-field-paint", hill: "before:bg-hill-paint" };
 
-/* Words with a stroke of paint behind them; `.brush` in globals.css shapes the stroke. */
+/* Words with a stroke of paint behind them: sky for a workplace, hill for a role, field for a result; `.brush` in globals.css shapes the stroke. */
 const Mark = ({ paint, children }: { paint: keyof typeof paints; children: ReactNode }) => (
     <mark className={`brush bg-transparent font-semibold whitespace-nowrap text-inherit ${paints[paint]}`}>{children}</mark>
 );
@@ -417,22 +417,31 @@ export default async function Home() {
                     </svg>
                     <div className="isolate space-y-5 bg-paper text-md/8 tracking-[-0.01em] text-pretty sm:text-lg/[38px]">
                         <p>
-                            I joined <span className="whitespace-nowrap"><Image src={cazh} alt="" className={`${inline} rounded-[0.24em] mix-blend-multiply`} /><Mark paint="sky">Cazh</Mark></span> as an intern in 2024.
-                            Today I am a <Mark paint="hill">product engineer</Mark> there. I take features from development
-                            and testing through to production, across backend, frontend and mobile. The product is used by{" "}
+                            I joined <span className="whitespace-nowrap"><Image src={cazh} alt="" className={`${inline} rounded-[0.24em] mix-blend-multiply`} /><Mark paint="sky">Cazh</Mark></span> in 2024
+                            as an intern, building its marketing site. Now I work on the product itself, used by{" "}
                             <Mark paint="field">700+ schools</Mark> and <Mark paint="field">130K+ students</Mark>.
                         </p>
                         <p>
-                            I helped start the <span className="whitespace-nowrap"><IconBrandGolang color="#007d9c" className={inline} aria-hidden="true" />Go</span> service behind the{" "}
-                            <Mark paint="sky">academic system</Mark>, and now I run it: admissions, attendance, class schedules and
-                            quizzes. I worked on how our AI quiz <Mark paint="hill">catches cheating</Mark>, and built the system our
-                            staff use to <Mark paint="field">move schools</Mark> off the old platform.
+                            In 2025 I came back as a <Mark paint="hill">backend developer</Mark>. I helped start the{" "}
+                            <span className="whitespace-nowrap"><IconBrandGolang color="#007d9c" className={inline} aria-hidden="true" />Go</span> service behind the academic system, and
+                            reworked notifications that used to go missing whenever every user got one at once.
                         </p>
                         <p>
-                            Since 2022 I also freelance at <span className="whitespace-nowrap"><Image src={affandra} alt="" className={`${inline} rounded-[0.24em] mix-blend-multiply`} /><Mark paint="hill">Affandra</Mark></span>{" "}
+                            In 2026 I went <Mark paint="hill">fullstack</Mark>. I took charge of that service, helped build its dashboard, and
+                            worked on how our AI quiz <Mark paint="field">catches cheating</Mark>. I also built the system that{" "}
+                            <Mark paint="field">moves live schools</Mark> off the old platform. If a move fails halfway, it picks up
+                            where it stopped.
+                        </p>
+                        <p>
+                            Since October 2026 I am a <Mark paint="hill">product engineer</Mark>. I take a feature from the first line
+                            of code to production, across backend, web and mobile, and I test it myself. I also built the backend
+                            of a referral program that <Mark paint="field">pays out commissions</Mark>.
+                        </p>
+                        <p>
+                            Since 2022 I also freelance at <span className="whitespace-nowrap"><Image src={affandra} alt="" className={`${inline} rounded-[0.24em] mix-blend-multiply`} /><Mark paint="sky">Affandra</Mark></span>{" "}
                             with a small team. Around <Mark paint="field">500 students</Mark> use our internship tracker every semester,
-                            and report every day through a <span className="whitespace-nowrap"><IconBrandWhatsapp color="#1f9d55" className={inline} aria-hidden="true" /><Mark paint="sky">WhatsApp bot</Mark></span>.
-                            We also make websites for schools, a clinic and a foundation.
+                            and report every day through a <span className="whitespace-nowrap"><IconBrandWhatsapp color="#1f9d55" className={inline} aria-hidden="true" /><Mark paint="field">WhatsApp bot</Mark></span>.
+                            We also made a wedding invitation product, and later rewrote its backend in Go.
                         </p>
                     </div>
                 </Section>
