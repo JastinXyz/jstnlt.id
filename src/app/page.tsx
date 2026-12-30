@@ -46,6 +46,7 @@ import {
     IconMessages,
     IconPlayerPause,
     IconPlayerPlay,
+    IconSql,
     IconStack2,
     IconSteeringWheel,
 } from "@tabler/icons-react";
@@ -207,6 +208,7 @@ const tools: { group: string; items: [Icon | typeof NestLogo, string, string][] 
             [IconBrandTypescript, "TypeScript", "#3178c6"],
             [IconBrandPhp, "PHP", "#6a6ea8"],
             [IconBrandJavascript, "JavaScript", "#a07d00"],
+            [IconSql, "SQL", "#336791"],
         ],
     },
     {
