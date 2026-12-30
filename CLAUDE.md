@@ -89,7 +89,9 @@ redirect to the home page (`next.config.ts`); their code is still here but nothi
 
 - Everything lives in `src/app/page.tsx` and `src/app/home.module.css`. The module re-points the shared
   tokens inside `.page`, so the calendar picks up the new palette and the page stays light in both themes.
-- Painted pictures only in the hero and the footer. The rest is real screenshots, line icons and data.
+- Painted pictures only in the hero and the footer. The rest is line icons, data and the demos below.
+- Selected work plays three 12 second CSS loops (`src/app/demos.tsx`, `demos.module.css`), one idea each, redrawn from the
+  real screens with their own fonts, colours and words. Their styles without motion are the last frame, for reduced motion. Write `animation-*` longhands: a nameless `animation` shorthand is dropped by the build.
 - No navbar and no contact form on it. `<Footer />` is rendered by the subpages, not by the layout.
 - `public/jastin-linggar-tama-cv.pdf` is the public CV, without a phone number. Never replace it with the full one.
 - The surface order, `CommitField` and the section list described in this file belong to the old home page.
@@ -118,7 +120,7 @@ Live totals at the time of writing: 58 repos, 573 stars, 309 forks, 3,630 contri
 
 ## Positioning, and what the user does not want
 
-He is a **fullstack developer**, not a student who makes bots. Backend-leaning: Go, PHP,
+He is a **product engineer** (his title since October 2026), not a student who makes bots. Backend-leaning: Go, PHP,
 TypeScript, Kubernetes.
 
 Two work threads, and **the freelance one comes first** because it is longer and it is his:

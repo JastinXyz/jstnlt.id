@@ -7,7 +7,7 @@ import { ThemeProvider } from "next-themes";
 
 const SITE = "https://jstnlt.id";
 const description =
-  "Jastin Linggar Tama, fullstack developer in Purwokerto, Indonesia. I build school and payment software in Go, TypeScript and PHP, and make my own tools after hours.";
+  "Jastin Linggar Tama, product engineer in Purwokerto, Indonesia. I build school and payment software in Go, TypeScript and PHP, and make my own tools after hours.";
 
 /* metadataBase is what makes every relative URL below resolve, including the
  * social card Next builds from opengraph-image.png. Without it the card is
@@ -15,7 +15,7 @@ const description =
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: {
-    default: "Jastin Linggar Tama, fullstack developer",
+    default: "Jastin Linggar Tama, product engineer",
     template: "%s / jstnlt",
   },
   description,
@@ -28,13 +28,13 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "jstnlt.id",
     locale: "en_GB",
-    title: "Jastin Linggar Tama, fullstack developer",
+    title: "Jastin Linggar Tama, product engineer",
     description,
     url: SITE,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jastin Linggar Tama, fullstack developer",
+    title: "Jastin Linggar Tama, product engineer",
     description,
   },
   robots: {
@@ -52,7 +52,7 @@ const personSchema = {
   "@type": "Person",
   name: "Jastin Linggar Tama",
   url: SITE,
-  jobTitle: "Fullstack developer",
+  jobTitle: "Product engineer",
   address: { "@type": "PostalAddress", addressLocality: "Purwokerto", addressCountry: "ID" },
   sameAs: [
     "https://github.com/JastinXyz",

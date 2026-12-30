@@ -141,7 +141,7 @@ export default function Navbar({ page, lost = false }: { page?: page; lost?: boo
                         <span className="display-sm block text-base transition-colors duration-150 group-hover:text-accent-text md:text-md">
                             Jastin Linggar Tama
                         </span>
-                        <span className="label mt-0.5 hidden sm:block">Fullstack developer</span>
+                        <span className="label mt-0.5 hidden sm:block">Product engineer</span>
                     </span>
                 </Link>
 
