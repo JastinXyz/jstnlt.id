@@ -1,4 +1,6 @@
+import { guestbookEnabled } from "@/lib/guestbook-enabled";
 import { Metadata } from "next";
+import { notFound } from "next/navigation";
 import Guestbook from "./guestbook";
 
 export const metadata: Metadata = {
@@ -8,5 +10,6 @@ export const metadata: Metadata = {
 }
 
 export default function GuestbookPage() {
+    if (!guestbookEnabled) notFound();
     return <Guestbook />
 }

@@ -1,6 +1,7 @@
 'use client'
 
 import { cn } from "@/lib/cn";
+import { guestbookEnabled } from "@/lib/guestbook-enabled";
 import socials from "@/data/socials";
 import { IconMenu2, IconX } from "@tabler/icons-react";
 import Link from "next/link";
@@ -9,12 +10,11 @@ import ThemeSwitch from "./theme-switch";
 
 type page = 'home' | 'achievements' | 'projects' | 'guestbook';
 
-const links: { href: string; label: string; page: page }[] = [
+const allLinks: { href: string; label: string; page: page }[] = [
     { href: '/', label: 'Home', page: 'home' },
-    { href: '/projects', label: 'Open source', page: 'projects' },
-    { href: '/achievements', label: 'Awards', page: 'achievements' },
     { href: '/guestbook', label: 'Guestbook', page: 'guestbook' },
 ];
+const links = allLinks.filter((link) => guestbookEnabled || link.page !== 'guestbook');
 
 /* One row, sticky, and translucent once it sticks: the page keeps showing
  * through it, which suits a site with no shadows and no depth anywhere else.
@@ -141,7 +141,7 @@ export default function Navbar({ page, lost = false }: { page?: page; lost?: boo
                         <span className="display-sm block text-base transition-colors duration-150 group-hover:text-accent-text md:text-md">
                             Jastin Linggar Tama
                         </span>
-                        <span className="label mt-0.5 hidden sm:block">Fullstack developer</span>
+                        <span className="label mt-0.5 hidden sm:block">Product engineer</span>
                     </span>
                 </Link>
 

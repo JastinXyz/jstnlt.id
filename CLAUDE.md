@@ -42,7 +42,7 @@ Everything is OKLCH. **Light mode is the default and the direction.**
 | --- | --- | --- |
 | Page | `--color-paper`, `-2`, `-3` | sections alternate paper / paper-2 |
 | Text | `--color-ink`, `--color-muted`, `--color-neutral` | |
-| Accent | `--color-accent` | vermilion, the only saturated hue |
+| Accent | `--color-accent` | blue from the hero painting, the only saturated hue; only `danger` is red |
 | | `--color-accent-text` | darker, for small text that needs 4.5:1 |
 | Panel | `--color-panel`, `-2`, `--color-on-panel*` | **dark in both themes** |
 | Chart | `--color-lang-1..7` | one hue, seven steps |
@@ -82,6 +82,26 @@ compute WCAG ratios; do not eyeball it. Body text 4.5:1, large text and UI bound
 
 ---
 
+## Home page (redesign 2027)
+
+The home page and the 404 no longer follow the design system above. `/projects` and `/achievements`
+redirect to the home page (`next.config.ts`); their code is still here but nothing reaches it.
+
+- Everything lives in `src/app/page.tsx`, in Tailwind utilities. `.home` in `src/styles/tokens.css` re-points the shared
+  tokens, so the calendar picks up the new palette and the page stays light in both themes. Only the demos are a CSS module.
+- `text-*` sizes are the site's own scale (`text-2xl` is 36px, not 24px), and `wide:` starts at 960px.
+- The 404 is the home page's field painting with nobody in it. `character.tsx` and `public/char/` are now unused.
+- Painted pictures only in the hero, the footer and the 404. The rest is line icons, data and the demos below.
+- Selected work plays four 12 second CSS loops (`src/app/demos.tsx`, `demos.module.css`), one idea each, redrawn from the
+  real screens with their own fonts, colours and words. Their styles without motion are the last frame, for reduced motion. Write `animation-*` longhands: a nameless `animation` shorthand is dropped by the build.
+- The pixel-inside loop ends on a real video (`public/pixel-inside.mp4`). `clip.tsx` starts it at 50% of the loop, so keep `START` and the `rise` keyframes in step.
+- The favicon and the link image (`opengraph-image.jpg`, also used by X) are cut from the hero painting. Redo the link image when the job title changes.
+- No navbar and no contact form on it. `<Footer />` is rendered by the subpages, not by the layout.
+- `public/jastin-linggar-tama-cv.pdf` is the public CV, without a phone number. Never replace it with the full one.
+- The surface order, `CommitField` and the section list described in this file belong to the old home page.
+
+---
+
 ## Data
 
 Nothing about the work is hand-maintained any more.
@@ -104,7 +124,7 @@ Live totals at the time of writing: 58 repos, 573 stars, 309 forks, 3,630 contri
 
 ## Positioning, and what the user does not want
 
-He is a **fullstack developer**, not a student who makes bots. Backend-leaning: Go, PHP,
+He is a **product engineer** (his title since October 2026), not a student who makes bots. Backend-leaning: Go, PHP,
 TypeScript, Kubernetes.
 
 Two work threads, and **the freelance one comes first** because it is longer and it is his:
@@ -145,9 +165,8 @@ field. The ornament is his data.
 
 ## Motion
 
-- **Lenis** drives scrolling (`src/components/smooth-scroll.tsx`). It animates the real scroll
-  position, so IntersectionObserver and sticky still work. It also owns same-page anchor jumps,
-  which is why `scroll-behavior: smooth` is deliberately absent from `globals.css`.
+- Scrolling and same-page anchors use native browser behavior. The Lenis component
+  (`src/components/smooth-scroll.tsx`) is still in the repo but is not mounted.
 - Remaining motion: rAF count-up on the figures, language bar sibling hover, calendar tooltip,
   nav underline wipe, link and button hovers.
 
@@ -272,3 +291,13 @@ before writing a prompt, and update it when a new failure shows up.
 
 `public/proposals.html` is the single scratch page where all of this was shown before it was
 built. Edit it in place, never add a second one.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

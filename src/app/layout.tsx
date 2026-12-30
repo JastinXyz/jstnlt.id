@@ -1,15 +1,13 @@
 import "./globals.css";
-import Footer from "@/components/footer";
 import { Toaster } from 'sonner'
 import Providers from "./providers";
-import SmoothScroll from "@/components/smooth-scroll";
 import { getSession } from "@/lib/auth";
 import { Metadata, Viewport } from "next";
 import { ThemeProvider } from "next-themes";
 
 const SITE = "https://jstnlt.id";
 const description =
-  "Jastin Linggar Tama, fullstack developer in Purwokerto, Indonesia. Go, TypeScript and PHP across school and finance systems, plus open source other people run.";
+  "Jastin Linggar Tama, product engineer in Purwokerto, Indonesia. I build school and payment software in Go, TypeScript and PHP, and make my own tools after hours.";
 
 /* metadataBase is what makes every relative URL below resolve, including the
  * social card Next builds from opengraph-image.png. Without it the card is
@@ -17,7 +15,7 @@ const description =
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: {
-    default: "Jastin Linggar Tama, fullstack developer",
+    default: "Jastin Linggar Tama, product engineer",
     template: "%s / jstnlt",
   },
   description,
@@ -30,13 +28,13 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "jstnlt.id",
     locale: "en_GB",
-    title: "Jastin Linggar Tama, fullstack developer",
+    title: "Jastin Linggar Tama, product engineer",
     description,
     url: SITE,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jastin Linggar Tama, fullstack developer",
+    title: "Jastin Linggar Tama, product engineer",
     description,
   },
   robots: {
@@ -50,17 +48,22 @@ export const metadata: Metadata = {
  * right person rather than guessing from the page copy. Everything in it is
  * already visible on the page; nothing is asserted here that is not. */
 const personSchema = {
-  "@context": "https://schema.org",
   "@type": "Person",
   name: "Jastin Linggar Tama",
   url: SITE,
-  jobTitle: "Fullstack developer",
+  jobTitle: "Product engineer",
   address: { "@type": "PostalAddress", addressLocality: "Purwokerto", addressCountry: "ID" },
   sameAs: [
     "https://github.com/JastinXyz",
     "https://www.linkedin.com/in/jastinlinggartama",
     "https://instagram.com/jstn.lt",
   ],
+};
+
+/* WebSite carries the name Google prints above the address in results. */
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [personSchema, { "@type": "WebSite", name: "Jastin Linggar Tama", alternateName: "jstnlt.id", url: SITE }],
 };
 
 export const viewport: Viewport = {
@@ -98,11 +101,10 @@ export default async function RootLayout({
       <body id="top" className="font-body bg-paper text-ink antialiased">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
         />
         <Providers session={session}>
           <ThemeProvider attribute="data-theme">
-            <SmoothScroll />
             {/* Sonner ships rounded corners, a drop shadow and its own green and
                 red. None of that exists anywhere else here, so the defaults are
                 turned off and the toast is built from the same panel surface as
@@ -133,7 +135,6 @@ export default async function RootLayout({
               }}
             />
             {children}
-            <Footer />
           </ThemeProvider>
         </Providers>
       </body>

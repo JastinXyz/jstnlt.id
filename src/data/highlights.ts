@@ -40,13 +40,13 @@ const highlights: Highlight[] = [
         name: "Katla Discord",
         href: "https://top.gg/bot/1089062830243856425",
         image: "/shots/katla.webp",
-        metric: "700+",
+        metric: "1,000+",
         metricLabel: "servers",
-        short: "700+ servers",
+        short: "1,000+ servers",
         period: "2023 ",
         what: "An Indonesian word game bot for Discord, with Daily, Battle and Time Attack modes.",
         decision:
-            "The number that matters here is not stars, it is servers. This one is running in more than seven hundred of them.",
+            "The number that matters here is not stars, it is servers. This one is running in more than a thousand of them.",
         stack: ["Node.js", "Discord API"],
     },
     {

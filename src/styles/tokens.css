@@ -3,7 +3,7 @@
  * source-url: https://www.adianvel.me/  ·  secondary (axis-only): https://davidhaz.com/
  * observed-fonts: Hakobi Condensed + Inter + Space Grotesk  ·  observed-accent: #2638a8
  * observed-paper: #ffffff (surface #fffaf1)  ·  rhythm: unknown (URL mode)
- * drift: paper -> cool near-white + true dark · accent -> crimson
+ * drift: paper -> cool near-white + true dark · accent -> blue
  *        display -> Bricolage Grotesque · nav -> N6 · footer -> Ft1 · motion -> no libraries
  * type: 1 webfont (Bricolage Grotesque, display) over the system UI face
  * rev 2: palette recut hot, the warm-oat/oxblood version read as generic
@@ -34,26 +34,22 @@
   --color-on-panel: oklch(97.6% 0.002 90);
   --color-on-panel-muted: oklch(72% 0.006 265);
   --color-on-panel-rule: oklch(52% 0.006 265);
-  --color-accent-on-panel: oklch(61% 0.215 18);
+  --color-accent-on-panel: oklch(61% 0.107 262);
   --color-danger-on-panel: oklch(72% 0.155 18);
 
   /* contact shadow under the drawing of him. Without it he floats. */
   --color-char-shadow: oklch(30% 0.01 265 / 0.26);
 
-  /* ── accent · one hue, used hot ───────────────────────
-     rev 3: hue 32 (vermilion) to hue 18 (crimson). Vermilion leaned orange,
-     which sat in the same warm range as the drawn character's skin and the
-     yellow print on his shirt, so the mark in the navbar fought the face
-     inside it. Crimson holds the same chroma at the same lightness, so
-     nothing lost its weight. Every value below is re-fitted, not re-hued:
+  /* ── accent · one hue ─────────────────────────────────
+     The blue of the mountain in the hero painting. Only `danger` is red.
      accent      fills, large display type, focus rings  (3:1 jobs)
      accent-text small text and links on paper           (4.5:1 job)
      accent-soft the highlighter band behind inline marks */
-  --color-accent: oklch(58% 0.215 18);
-  --color-accent-text: oklch(54.5% 0.205 18);
-  --color-accent-soft: oklch(90% 0.052 18);
+  --color-accent: #36548f;
+  --color-accent-text: #36548f;
+  --color-accent-soft: oklch(90% 0.026 262);
   /* the accent, retuned for the ink panel: ink inverts per theme, so this must too */
-  --color-focus: oklch(55% 0.215 18);
+  --color-focus: #36548f;
   --color-danger: oklch(48% 0.17 18);
 
   /* ── language ramp ───────────────────────────────────
@@ -61,21 +57,33 @@
      read as a single scale rather than a rainbow, which is also what
      stops the page looking like the site it learned from. Steps 1-2 take
      paper text; 3-7 take ink. Verified, not guessed. */
-  --color-lang-1: oklch(46% 0.185 18);
-  --color-lang-2: oklch(56% 0.215 18);
-  --color-lang-3: oklch(66% 0.195 18);
-  --color-lang-4: oklch(75% 0.152 18);
-  --color-lang-5: oklch(83% 0.095 18);
-  --color-lang-6: oklch(89% 0.058 18);
-  --color-lang-7: oklch(94% 0.03 18);
+  --color-lang-1: oklch(46% 0.092 262);
+  --color-lang-2: oklch(56% 0.107 262);
+  --color-lang-3: oklch(66% 0.098 262);
+  --color-lang-4: oklch(75% 0.076 262);
+  --color-lang-5: oklch(83% 0.048 262);
+  --color-lang-6: oklch(89% 0.029 262);
+  --color-lang-7: oklch(94% 0.015 262);
 
   /* Contribution calendar ramp: five discrete steps up the accent hue.
      GitHub's own green would be the only other hue on the page. */
   --color-grid-0: oklch(91% 0.004 90);
-  --color-grid-1: oklch(84% 0.065 18);
-  --color-grid-2: oklch(73% 0.135 18);
-  --color-grid-3: oklch(63% 0.19 18);
-  --color-grid-4: oklch(52% 0.209 18);
+  --color-grid-1: oklch(84% 0.033 262);
+  --color-grid-2: oklch(73% 0.068 262);
+  --color-grid-3: oklch(63% 0.095 262);
+  --color-grid-4: oklch(52% 0.104 262);
+
+  /* ── home page ───────────────────────────────────────
+     Taken from the hero painting. The plain ones lie flat under the demos,
+     the paints are the strokes behind words. */
+  --color-sky: #f8e2d2;
+  --color-field: #e2e8cf;
+  --color-hill: #dbe0ec;
+  --color-sky-paint: #f7cdb0;
+  --color-field-paint: #d5e0b0;
+  --color-hill-paint: #c9d3ea;
+  /* where the home page's projects and hero go side by side */
+  --breakpoint-wide: 60rem;
 
   /* ── type ─────────────────────────────────────────────
      One webfont and the system UI face. Bricolage carries every display
@@ -148,21 +156,44 @@ html[data-theme="dark"] {
   --color-on-panel: oklch(94% 0.003 265);
   --color-on-panel-muted: oklch(72% 0.007 265);
   --color-on-panel-rule: oklch(58% 0.008 265);
-  --color-accent-on-panel: oklch(66.5% 0.19 18);
+  --color-accent-on-panel: oklch(66.5% 0.095 262);
   --color-danger-on-panel: oklch(72% 0.155 18);
   --color-char-shadow: oklch(0% 0 0 / 0.42);
 
-  --color-accent: oklch(60.5% 0.19 18);
-  --color-accent-text: oklch(65.5% 0.175 18);
-  --color-accent-soft: oklch(33% 0.09 18);
-  --color-focus: oklch(63% 0.19 18);
+  --color-accent: oklch(60.5% 0.095 262);
+  --color-accent-text: oklch(65.5% 0.087 262);
+  --color-accent-soft: oklch(33% 0.045 262);
+  --color-focus: oklch(63% 0.095 262);
   --color-danger: oklch(66% 0.15 18);
 
   --color-grid-0: oklch(24% 0.006 265);
-  --color-grid-1: oklch(34% 0.085 18);
-  --color-grid-2: oklch(46% 0.135 18);
-  --color-grid-3: oklch(58% 0.175 18);
-  --color-grid-4: oklch(71% 0.184 18);
+  --color-grid-1: oklch(34% 0.043 262);
+  --color-grid-2: oklch(46% 0.068 262);
+  --color-grid-3: oklch(58% 0.087 262);
+  --color-grid-4: oklch(71% 0.092 262);
+}
+
+/* ── home page ───────────────────────────────────────────
+   A painting on paper, so it is light in both themes. It re-points the
+   tokens for everything inside it, the calendar included. */
+.home {
+  --color-paper: #fcfcfa;
+  --color-paper-2: #f3f2ec;
+  --color-ink: #26282c;
+  --color-muted: #50545a;
+  --color-neutral: #666a70;
+  --color-accent: #36548f;
+  --color-focus: #36548f;
+  --color-panel: #26282c;
+  --color-on-panel: #fcfcfa;
+  --color-on-panel-rule: #50545a;
+  --color-grid-0: #ecebe4;
+  --color-grid-1: #b9c7e3;
+  --color-grid-2: #8aa1cd;
+  --color-grid-3: #5c78b0;
+  --color-grid-4: #36548f;
+  --font-body: var(--font-display);
+  color-scheme: light;
 }
 
 /* ── tokens Tailwind doesn't namespace ──────────────────*/

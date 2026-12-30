@@ -73,7 +73,7 @@ export const productionWork = {
         },
         {
             title: "Migrations that are safe to run twice",
-            body: "Moved live schools off the old platform onto the new one with a migration that resumes where it stopped, so no school lost a working day.",
+            body: "The system staff use to move live schools onto the new platform. It resumes where it stopped, so no school lost a working day.",
             mark: "so no school lost a working day",
         },
         {
@@ -119,7 +119,7 @@ export const experience: Role[] = [
             "Own the Go service behind the school product: admissions, attendance, scheduling, quizzes and hafalan tracking, from the data model through the REST contracts to the mobile endpoints.",
             "Build the school dashboard in Next.js against that same service, so the API and the screens that use it ship together instead of one waiting on the other.",
             "Built the pipeline that takes a new partner from signup to a running tenant: document checks, provisioning across services, their own subdomain, and the stock they start with.",
-            "Moved live schools off the old platform onto the new one, with a migration that resumes where it stopped and is safe to run twice, so no school lost a working day.",
+            "Built the system staff use to move live schools onto the new platform. It resumes where it stopped and is safe to run twice, so no school lost a working day.",
             "Look after the Kubernetes side: routing, wildcard certificates, per-environment manifests, and staging to production cutovers.",
         ],
         stack: ["Go", "TypeScript", "Next.js", "Laravel", "PostgreSQL", "MongoDB", "Redis", "RabbitMQ", "Kubernetes", "AWS"],
