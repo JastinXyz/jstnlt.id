@@ -84,13 +84,14 @@ compute WCAG ratios; do not eyeball it. Body text 4.5:1, large text and UI bound
 
 ## Home page (redesign 2027)
 
-The home page no longer follows the design system above; the 404 still does. `/projects` and `/achievements`
+The home page and the 404 no longer follow the design system above. `/projects` and `/achievements`
 redirect to the home page (`next.config.ts`); their code is still here but nothing reaches it.
 
 - Everything lives in `src/app/page.tsx`, in Tailwind utilities. `.home` in `src/styles/tokens.css` re-points the shared
   tokens, so the calendar picks up the new palette and the page stays light in both themes. Only the demos are a CSS module.
 - `text-*` sizes are the site's own scale (`text-2xl` is 36px, not 24px), and `wide:` starts at 960px.
-- Painted pictures only in the hero and the footer. The rest is line icons, data and the demos below.
+- The 404 is the home page's field painting with nobody in it. `character.tsx` and `public/char/` are now unused.
+- Painted pictures only in the hero, the footer and the 404. The rest is line icons, data and the demos below.
 - Selected work plays three 12 second CSS loops (`src/app/demos.tsx`, `demos.module.css`), one idea each, redrawn from the
   real screens with their own fonts, colours and words. Their styles without motion are the last frame, for reduced motion. Write `animation-*` longhands: a nameless `animation` shorthand is dropped by the build.
 - The favicon and the link image (`opengraph-image.jpg`, also used by X) are cut from the hero painting. Redo the link image when the job title changes.
