@@ -48,7 +48,6 @@ export const metadata: Metadata = {
  * right person rather than guessing from the page copy. Everything in it is
  * already visible on the page; nothing is asserted here that is not. */
 const personSchema = {
-  "@context": "https://schema.org",
   "@type": "Person",
   name: "Jastin Linggar Tama",
   url: SITE,
@@ -59,6 +58,12 @@ const personSchema = {
     "https://www.linkedin.com/in/jastinlinggartama",
     "https://instagram.com/jstn.lt",
   ],
+};
+
+/* WebSite carries the name Google prints above the address in results. */
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [personSchema, { "@type": "WebSite", name: "Jastin Linggar Tama", alternateName: "jstnlt.id", url: SITE }],
 };
 
 export const viewport: Viewport = {
@@ -96,7 +101,7 @@ export default async function RootLayout({
       <body id="top" className="font-body bg-paper text-ink antialiased">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
         />
         <Providers session={session}>
           <ThemeProvider attribute="data-theme">

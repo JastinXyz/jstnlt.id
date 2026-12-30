@@ -93,6 +93,7 @@ redirect to the home page (`next.config.ts`); their code is still here but nothi
 - Painted pictures only in the hero and the footer. The rest is line icons, data and the demos below.
 - Selected work plays three 12 second CSS loops (`src/app/demos.tsx`, `demos.module.css`), one idea each, redrawn from the
   real screens with their own fonts, colours and words. Their styles without motion are the last frame, for reduced motion. Write `animation-*` longhands: a nameless `animation` shorthand is dropped by the build.
+- The favicon and the link image (`opengraph-image.jpg`, also used by X) are cut from the hero painting. Redo the link image when the job title changes.
 - No navbar and no contact form on it. `<Footer />` is rendered by the subpages, not by the layout.
 - `public/jastin-linggar-tama-cv.pdf` is the public CV, without a phone number. Never replace it with the full one.
 - The surface order, `CommitField` and the section list described in this file belong to the old home page.

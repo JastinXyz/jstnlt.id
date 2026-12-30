@@ -44,11 +44,15 @@ import {
     IconSteeringWheel,
     type Icon,
 } from "@tabler/icons-react";
+import type { Viewport } from "next";
 import Image, { type StaticImageData } from "next/image";
 import type { ReactNode } from "react";
 import { FanaDemo, HematRumahDemo, MoreplayDemo } from "./demos";
 
 export const revalidate = 3600;
+
+/* this page stays light in both themes, so the browser bar does too */
+export const viewport: Viewport = { themeColor: "#fcfcfa" };
 
 const EMAIL = "me@jstnlt.id";
 
