@@ -6,7 +6,7 @@ import eventCodeColab from "@/assets/home/event-code-colab.webp";
 import eventHimtec from "@/assets/home/event-himtec.webp";
 import eventLks from "@/assets/home/event-lks.webp";
 import hero from "@/assets/home/hero.webp";
-import { ExpressLogo, FastifyLogo, NestLogo } from "@/components/tool-logos";
+import { ExpressLogo, FastifyLogo, McpLogo, NestLogo } from "@/components/tool-logos";
 import { getContributions, getRepos } from "@/lib/github";
 import {
     type Icon,
@@ -218,6 +218,7 @@ const tools: { group: string; items: [Icon | typeof NestLogo, string, string][] 
             [NestLogo, "NestJS", "#e0234e"],
             [ExpressLogo, "Express", "#26282c"],
             [FastifyLogo, "Fastify", "#26282c"],
+            [McpLogo, "MCP", "#26282c"],
         ],
     },
     {
