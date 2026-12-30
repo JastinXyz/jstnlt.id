@@ -277,6 +277,9 @@ const cover =
 /* A logo that sits in a line of text, sized by it. */
 const inline = "mr-[0.3em] inline-block size-[1.15em] align-[-0.24em]";
 
+/* Other sites and the CV open in a new tab, so this page stays open behind them. */
+const newTab = (href: string) => (/^http|\.pdf$/.test(href) ? { target: "_blank", rel: "noopener" } : {});
+
 const Glyph = ({ icon: I, className }: { icon: Icon; className?: string }) => (
     <I size={20} stroke={1.5} className={className} aria-hidden="true" />
 );
@@ -315,7 +318,7 @@ export default async function Home() {
                     </p>
                     <nav className="mt-5 flex flex-wrap gap-x-5 gap-y-2" aria-label="Profile links">
                         {links.map((l) => (
-                            <a key={l.label} href={l.href} className="flex items-center gap-2 py-1 font-medium transition-colors hover:text-accent">
+                            <a key={l.label} href={l.href} {...newTab(l.href)} className="flex items-center gap-2 py-1 font-medium transition-colors hover:text-accent">
                                 <Glyph icon={l.icon} />
                                 {l.label}
                             </a>
@@ -352,7 +355,7 @@ export default async function Home() {
                                 <div className="flex flex-col pt-2">
                                     <Glyph icon={w.icon} className="text-accent" />
                                     <h3 className="mt-3 flex items-baseline text-[20px]/7 font-semibold">
-                                        {w.href ? <a href={w.href} className={`${cover} after:inset-0 focus-visible:after:outline-offset-4`}>{w.name}</a> : w.name}
+                                        {w.href ? <a href={w.href} {...newTab(w.href)} className={`${cover} after:inset-0 focus-visible:after:outline-offset-4`}>{w.name}</a> : w.name}
                                         <span className={`${meta} ml-auto font-normal`}>{w.year}</span>
                                     </h3>
                                     <p className="mt-1 text-pretty text-muted">{w.text}</p>
@@ -378,7 +381,7 @@ export default async function Home() {
                                     <Glyph icon={o.icon} className="mb-3 text-accent" />
                                     <h3 className="font-semibold">
                                         <a
-                                            href={o.href}
+                                            href={o.href} {...newTab(o.href)}
                                             className={`${cover} inline-flex items-center gap-1 after:-inset-3 after:-z-1 after:transition-colors group-hover:after:bg-paper-2`}
                                         >
                                             {o.name}
