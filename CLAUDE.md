@@ -87,8 +87,9 @@ compute WCAG ratios; do not eyeball it. Body text 4.5:1, large text and UI bound
 The home page no longer follows the design system above; the 404 still does. `/projects` and `/achievements`
 redirect to the home page (`next.config.ts`); their code is still here but nothing reaches it.
 
-- Everything lives in `src/app/page.tsx` and `src/app/home.module.css`. The module re-points the shared
-  tokens inside `.page`, so the calendar picks up the new palette and the page stays light in both themes.
+- Everything lives in `src/app/page.tsx`, in Tailwind utilities. `.home` in `src/styles/tokens.css` re-points the shared
+  tokens, so the calendar picks up the new palette and the page stays light in both themes. Only the demos are a CSS module.
+- `text-*` sizes are the site's own scale (`text-2xl` is 36px, not 24px), and `wide:` starts at 960px.
 - Painted pictures only in the hero and the footer. The rest is line icons, data and the demos below.
 - Selected work plays three 12 second CSS loops (`src/app/demos.tsx`, `demos.module.css`), one idea each, redrawn from the
   real screens with their own fonts, colours and words. Their styles without motion are the last frame, for reduced motion. Write `animation-*` longhands: a nameless `animation` shorthand is dropped by the build.

@@ -199,6 +199,20 @@
     );
   }
 
+  /* A stroke of paint behind a word on the home page. It sits under all the
+     text, so it never covers a neighbouring word. The page holds #brush. */
+  .brush {
+    position: relative;
+  }
+  .brush::before {
+    content: "";
+    position: absolute;
+    inset: 4% -5px 0;
+    z-index: -1;
+    border-radius: 14px 22px 12px 26px;
+    filter: url(#brush);
+  }
+
   /* The calendar fills in column by column, oldest week first. The cells only
      fade: moving three hundred and seventy-one squares is a different thing
      entirely, and the grid has to stay a grid while it arrives. */
@@ -408,6 +422,26 @@
 }
 ::view-transition-new(root) {
   z-index: 1;
+}
+
+/* ── home page ──────────────────────────────────────────
+   Unlayered, to outrank the utilities on body and on the calendar. */
+
+/* the site theme can still be dark: keep it from showing on overscroll */
+body:has(.home) {
+  background: #fcfcfa;
+}
+
+/* On a phone the calendar scrolls, and opens on the latest months.
+   753px: 54 weeks at 11px plus their 3px gaps. */
+@media (width < 40rem) {
+  .home [data-cal] {
+    direction: rtl;
+  }
+  .home [data-cal] > div {
+    direction: ltr;
+    min-width: 753px;
+  }
 }
 
 /* ── reduced motion ─────────────────────────────────────
