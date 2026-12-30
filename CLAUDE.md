@@ -92,8 +92,9 @@ redirect to the home page (`next.config.ts`); their code is still here but nothi
 - `text-*` sizes are the site's own scale (`text-2xl` is 36px, not 24px), and `wide:` starts at 960px.
 - The 404 is the home page's field painting with nobody in it. `character.tsx` and `public/char/` are now unused.
 - Painted pictures only in the hero, the footer and the 404. The rest is line icons, data and the demos below.
-- Selected work plays three 12 second CSS loops (`src/app/demos.tsx`, `demos.module.css`), one idea each, redrawn from the
+- Selected work plays four 12 second CSS loops (`src/app/demos.tsx`, `demos.module.css`), one idea each, redrawn from the
   real screens with their own fonts, colours and words. Their styles without motion are the last frame, for reduced motion. Write `animation-*` longhands: a nameless `animation` shorthand is dropped by the build.
+- The pixel-inside loop ends on a real video (`public/pixel-inside.mp4`). `clip.tsx` starts it at 50% of the loop, so keep `START` and the `rise` keyframes in step.
 - The favicon and the link image (`opengraph-image.jpg`, also used by X) are cut from the hero painting. Redo the link image when the job title changes.
 - No navbar and no contact form on it. `<Footer />` is rendered by the subpages, not by the layout.
 - `public/jastin-linggar-tama-cv.pdf` is the public CV, without a phone number. Never replace it with the full one.

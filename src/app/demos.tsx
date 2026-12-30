@@ -19,6 +19,7 @@ import {
 } from "@tabler/icons-react";
 import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import type { ReactNode } from "react";
+import { PixelInsideClip } from "./clip";
 import d from "./demos.module.css";
 
 /* The faces the three products really use. Only the demos wear them. */
@@ -37,7 +38,7 @@ function Demo({ label, className, children }: { label: string; className: string
 
 const PROMPT = "Use moreplay to work out 7 times 6 and save the steps";
 
-function Head() {
+function Head({ dir = "/private/tmp/moreplay-demo" }: { dir?: string }) {
     return (
         <div className={d.head}>
             <svg viewBox="0 0 18 11" shapeRendering="crispEdges">
@@ -49,7 +50,7 @@ function Head() {
                 <br />
                 Opus 5.5 · Claude Max
                 <br />
-                /private/tmp/moreplay-demo
+                {dir}
             </p>
         </div>
     );
@@ -350,6 +351,62 @@ export function HematRumahDemo() {
                     </div>
                     {latest}
                 </div>
+            </div>
+        </Demo>
+    );
+}
+
+const LAVA = "make a pixel-inside video about stepping in lava";
+
+function LavaTurn({ className, children }: { className: string; children?: ReactNode }) {
+    return (
+        <div className={`${d.turn} ${className}`}>
+            <Head dir="~/videos" />
+            <p className={d.prompt}>{LAVA}</p>
+            {children}
+            <p className={d.busy}>
+                <i>✻</i> <em>Roosting…</em>
+            </p>
+            <p className={d.input}>
+                <span className={d.caret} />
+            </p>
+        </div>
+    );
+}
+
+const skill = (
+    <p className={d.say}>
+        <b>Skill</b>(pixel-inside)
+        <br />
+        <span>⎿ Successfully loaded skill</span>
+    </p>
+);
+
+export function PixelInsideDemo() {
+    return (
+        <Demo
+            className={`${d.moreplay} ${d.inside}`}
+            label="Claude Code is asked for a pixel-inside video about stepping in lava. It loads the skill, renders, and the video appears: a boot steps into lava, beside the lava eating through the layers of the boot"
+        >
+            <div className={`${d.turn} ${d.m0}`}>
+                <Head dir="~/videos" />
+                <p className={d.input}>
+                    <span className={d.typed}>{LAVA}</span>
+                </p>
+            </div>
+            <LavaTurn className={d.m1} />
+            <LavaTurn className={d.m2}>{skill}</LavaTurn>
+            <LavaTurn className={d.m3}>
+                {skill}
+                <p className={d.calling}>
+                    <b>Bash</b>(node video.mjs video lava.mp4)
+                    <br />
+                    <span>⎿ Running…</span>
+                </p>
+            </LavaTurn>
+            <div className={d.result}>
+                <p className={d.ask}>{LAVA}</p>
+                <PixelInsideClip />
             </div>
         </Demo>
     );

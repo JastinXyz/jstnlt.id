@@ -44,6 +44,7 @@ import {
     IconMailbox,
     IconMasksTheater,
     IconMessages,
+    IconMovie,
     IconPlayerPause,
     IconPlayerPlay,
     IconSql,
@@ -53,7 +54,7 @@ import {
 import type { Viewport } from "next";
 import Image, { type StaticImageData } from "next/image";
 import type { ReactNode } from "react";
-import { FanaDemo, HematRumahDemo, MoreplayDemo } from "./demos";
+import { FanaDemo, HematRumahDemo, MoreplayDemo, PixelInsideDemo } from "./demos";
 
 export const revalidate = 3600;
 
@@ -101,6 +102,16 @@ const work: Work[] = [
         tools: "Express, MySQL",
         demo: HematRumahDemo,
         mat: "bg-hill",
+    },
+    {
+        icon: IconMovie,
+        name: "pixel-inside",
+        year: "2026",
+        text: "A skill for coding agents. Name an accident, and the agent makes a pixel-art video of it from code. Mine got over 3 million Instagram views in a month.",
+        tools: "Agent skill, JavaScript",
+        demo: PixelInsideDemo,
+        mat: "bg-sky",
+        href: "https://github.com/JastinXyz/pixel-inside",
     },
 ];
 
